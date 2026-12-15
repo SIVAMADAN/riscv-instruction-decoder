@@ -1,0 +1,96 @@
++------------------------------------------------------------------+
+|                    RISC-V Instruction Decoder                    |
+|                          Architecture                              |
++------------------------------------------------------------------+
+
+                         32-bit Instruction Word
+                                [31:0]
+                                  │
+                                  │
+                                  ▼
++------------------------------------------------------------------+
+|              instruction_field_extractor MODULE                    |
+|------------------------------------------------------------------|
+|  Slices instruction into named fields:                              |
+|                                                                   |
+|    opcode   [6:0] ◄── instruction[6:0]                            |
+|    rd       [4:0] ◄── instruction[11:7]                           |
+|    rs1      [4:0] ◄── instruction[19:15]                          |
+|    rs2      [4:0] ◄── instruction[24:20]                          |
+|    funct3   [2:0] ◄── instruction[14:12]                          |
+|    funct7   [6:0] ◄── instruction[31:25]                          |
++------------------------------------------------------------------+
+                                  │
+                    ┌─────────────┼─────────────┐
+                    │             │             │
+                    ▼             ▼             ▼
++------------------------------------------------------------------+
+|                         opcode_decoder MODULE                     |
+|------------------------------------------------------------------|
+|  Decodes opcode to determine:                                     |
+|                                                                   |
+|    instr_type  [1:0] ──► 00=R-type, 01=I-type, 11=Other(S/B/U/J)  |
+|    is_valid      [1:0] ──► 1=valid instruction, 0=reserved        |
+|    is_illegal    [1:0] ──► 1=unsupported opcode                   |
++------------------------------------------------------------------+
+                                  │
+                                  ▼
++------------------------------------------------------------------+
+|                     immediate_generator MODULE                    |
+|------------------------------------------------------------------|
+|  Generates sign-extended immediate based on instruction type:     |
+|                                                                   |
+|    imm_type   [2:0] ──► Selects format (I,S,B,U,J)               |
+|    imm_value  [31:0] ──► Sign-extended immediate value          |
++------------------------------------------------------------------+
+                                  │
+                                  │
+                    ┌─────────────┼─────────────┐
+                    │                           │
+                    ▼                           ▼
++------------------------------------------------------------------+
+|                      main_control MODULE                          |
+|------------------------------------------------------------------|
+|  Generates datapath control signals:                              |
+|                                                                   |
+|    reg_write_en  [1:0] ──► Write enable for register file        |
+|    mem_read_en   [1:0] ──► Memory read operation                 |
+|    mem_write_en  [1:0] ──► Memory write operation                |
+|    branch_en     [1:0] ──► Branch condition taken                 |
+|    jump_en       [1:0] ──► Jump operation                         |
+|    alu_src       [1:0] ──► 0=rs2, 1=immediate to ALU             |
+|    wb_sel        [2:0] ──► Write-back source selector            |
++------------------------------------------------------------------+
+                                  │
+                                  ▼
++------------------------------------------------------------------+
+|                        alu_control MODULE                           |
+|------------------------------------------------------------------|
+|  Generates 4-bit ALU operation code:                              |
+|                                                                   |
+|    alu_op  [3:0] ──► Specifies ALU operation:                     |
+|                     0000=ADD, 0001=SUB, 0010=AND, 0011=OR,        |
+|                     0100=XOR, 0101=SLT, 0110=SLL, 0111=SRL,       |
+|                     1000=SRA, and immediate variants              |
++------------------------------------------------------------------+
+                                  │
+                                  ▼
++------------------------------------------------------------------+
+|                     COMPLETE INSTRUCTION DECODER                  |
+|------------------------------------------------------------------|
+|  Output Signals:                                                  |
+|    rd[4:0]       ► Destination register                         |
+|    rs1[4:0]      ► Source register 1                              |
+|    rs2[4:0]      ► Source register 2                                |
+|    imm_value[31:0]► Processed immediate                           |
+|    alu_op[3:0]   ► ALU operation code                             |
+|    reg_write_en  ► Register write enable                           |
+|    mem_read_en   ► Memory read enable                              |
+|    mem_write_en  ► Memory write enable                             |
+|    branch_en     ► Branch enable                                   |
+|    jump_en       ► Jump enable                                     |
+|    alu_src       ► ALU source select                               |
+|    wb_sel[2:0]   ► Write-back select                               |
+|    is_valid      ► Valid instruction flag                          |
+|    is_illegal    ► Illegal instruction flag                        |
++------------------------------------------------------------------+

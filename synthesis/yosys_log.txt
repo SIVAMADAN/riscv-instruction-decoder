@@ -1,0 +1,1540 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+
+-- Executing script file `synthesis/yosys_script.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/instruction_field_extractor.v
+Parsing Verilog input from `rtl/instruction_field_extractor.v' to AST representation.
+Generating RTLIL representation for module `\instruction_field_extractor'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/opcode_decoder.v
+Parsing Verilog input from `rtl/opcode_decoder.v' to AST representation.
+Generating RTLIL representation for module `\opcode_decoder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/immediate_generator.v
+Parsing Verilog input from `rtl/immediate_generator.v' to AST representation.
+Generating RTLIL representation for module `\immediate_generator'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/alu_control.v
+Parsing Verilog input from `rtl/alu_control.v' to AST representation.
+Generating RTLIL representation for module `\alu_control'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/main_control.v
+Parsing Verilog input from `rtl/main_control.v' to AST representation.
+Generating RTLIL representation for module `\main_control'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/instruction_decoder.v
+Parsing Verilog input from `rtl/instruction_decoder.v' to AST representation.
+Generating RTLIL representation for module `\instruction_decoder'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \instruction_decoder
+Used module:     \main_control
+Used module:     \immediate_generator
+Used module:     \opcode_decoder
+Used module:     \instruction_field_extractor
+
+7.2. Analyzing design hierarchy..
+Top module:  \instruction_decoder
+Used module:     \main_control
+Used module:     \immediate_generator
+Used module:     \opcode_decoder
+Used module:     \instruction_field_extractor
+Removing unused module `\alu_control'.
+Removed 1 unused modules.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \instruction_decoder
+Used module:     \main_control
+Used module:     \immediate_generator
+Used module:     \opcode_decoder
+Used module:     \instruction_field_extractor
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \instruction_decoder
+Used module:     \main_control
+Used module:     \immediate_generator
+Used module:     \opcode_decoder
+Used module:     \instruction_field_extractor
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/main_control.v:74$13 in module main_control.
+Marked 4 switch rules as full_case in process $proc$rtl/main_control.v:74$13 in module main_control.
+Marked 2 switch rules as full_case in process $proc$rtl/immediate_generator.v:30$2 in module immediate_generator.
+Marked 1 switch rules as full_case in process $proc$rtl/opcode_decoder.v:39$1 in module opcode_decoder.
+Removed a total of 1 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 13 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\main_control.$proc$rtl/main_control.v:74$13'.
+     1/20: $4\alu_op[3:0]
+     2/20: $3\alu_op[3:0]
+     3/20: $2\alu_op[3:0]
+     4/20: $2\imm_type[2:0]
+     5/20: $2\reg_write_en[0:0]
+     6/20: $2\wb_sel[2:0]
+     7/20: $2\alu_src[0:0]
+     8/20: $2\jump_en[0:0]
+     9/20: $2\branch_en[0:0]
+    10/20: $2\mem_write_en[0:0]
+    11/20: $2\mem_read_en[0:0]
+    12/20: $1\imm_type[2:0]
+    13/20: $1\wb_sel[2:0]
+    14/20: $1\alu_src[0:0]
+    15/20: $1\jump_en[0:0]
+    16/20: $1\branch_en[0:0]
+    17/20: $1\mem_write_en[0:0]
+    18/20: $1\mem_read_en[0:0]
+    19/20: $1\reg_write_en[0:0]
+    20/20: $1\alu_op[3:0]
+Creating decoders for process `\immediate_generator.$proc$rtl/immediate_generator.v:30$2'.
+     1/2: $2\imm_value[31:0]
+     2/2: $1\imm_value[31:0]
+Creating decoders for process `\opcode_decoder.$proc$rtl/opcode_decoder.v:39$1'.
+     1/3: $1\is_illegal[0:0]
+     2/3: $1\is_valid[0:0]
+     3/3: $1\instr_type[1:0]
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\main_control.\imm_type' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\alu_op' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\reg_write_en' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\mem_read_en' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\mem_write_en' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\branch_en' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\jump_en' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\alu_src' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\main_control.\wb_sel' from process `\main_control.$proc$rtl/main_control.v:74$13'.
+No latch inferred for signal `\immediate_generator.\imm_value' from process `\immediate_generator.$proc$rtl/immediate_generator.v:30$2'.
+No latch inferred for signal `\opcode_decoder.\instr_type' from process `\opcode_decoder.$proc$rtl/opcode_decoder.v:39$1'.
+No latch inferred for signal `\opcode_decoder.\is_valid' from process `\opcode_decoder.$proc$rtl/opcode_decoder.v:39$1'.
+No latch inferred for signal `\opcode_decoder.\is_illegal' from process `\opcode_decoder.$proc$rtl/opcode_decoder.v:39$1'.
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\main_control.$proc$rtl/main_control.v:74$13'.
+Removing empty process `main_control.$proc$rtl/main_control.v:74$13'.
+Found and cleaned up 2 empty switches in `\immediate_generator.$proc$rtl/immediate_generator.v:30$2'.
+Removing empty process `immediate_generator.$proc$rtl/immediate_generator.v:30$2'.
+Found and cleaned up 1 empty switch in `\opcode_decoder.$proc$rtl/opcode_decoder.v:39$1'.
+Removing empty process `opcode_decoder.$proc$rtl/opcode_decoder.v:39$1'.
+Cleaned up 7 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+<suppressed ~1 debug messages>
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+<suppressed ~2 debug messages>
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+Removed 0 unused cells and 74 unused wires.
+<suppressed ~4 debug messages>
+
+8.5. Executing CHECK pass (checking for obvious problems).
+Checking module main_control...
+Checking module instruction_decoder...
+Checking module immediate_generator...
+Checking module opcode_decoder...
+Checking module instruction_field_extractor...
+Found and reported 0 problems.
+
+8.6. Executing OPT pass (performing simple optimizations).
+
+8.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 84 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Computing hashes of 53 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+<suppressed ~93 debug messages>
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 14 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Computing hashes of 13 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 29 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Computing hashes of 12 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+<suppressed ~51 debug messages>
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 49 cells.
+
+8.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \main_control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$108.
+    dead port 1/2 on $mux $procmux$171.
+    dead port 1/2 on $mux $procmux$159.
+    dead port 1/2 on $mux $procmux$96.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 1/2 on $mux $procmux$138.
+    dead port 1/2 on $mux $procmux$85.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 2/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$47.
+    dead port 1/2 on $mux $procmux$118.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$208.
+Running muxtree optimizer on module \opcode_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_field_extractor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 14 multiplexer ports.
+<suppressed ~58 debug messages>
+
+8.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \main_control.
+    New ctrl vector for $pmux cell $procmux$112: { $procmux$123_CMP $auto$opt_reduce.cc:135:opt_pmux$250 $procmux$169_CMP }
+    New ctrl vector for $pmux cell $procmux$88: { $auto$opt_reduce.cc:135:opt_pmux$252 $procmux$135_CMP $procmux$146_CMP $procmux$157_CMP $procmux$106_CMP }
+    New ctrl vector for $pmux cell $procmux$134: $auto$opt_reduce.cc:135:opt_pmux$254
+    New ctrl vector for $pmux cell $procmux$61: { $procmux$62_CMP $auto$opt_reduce.cc:135:opt_pmux$256 $procmux$64_CMP $procmux$65_CMP $procmux$67_CMP $procmux$68_CMP $procmux$69_CMP }
+    New ctrl vector for $pmux cell $procmux$121: $auto$opt_reduce.cc:135:opt_pmux$258
+    New ctrl vector for $pmux cell $procmux$99: $auto$opt_reduce.cc:135:opt_pmux$260
+  Optimizing cells in module \main_control.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \immediate_generator.
+  Optimizing cells in module \opcode_decoder.
+    New ctrl vector for $pmux cell $procmux$229: $auto$opt_reduce.cc:135:opt_pmux$262
+    New ctrl vector for $pmux cell $procmux$240: { $auto$opt_reduce.cc:135:opt_pmux$266 $auto$opt_reduce.cc:135:opt_pmux$264 }
+    New ctrl vector for $pmux cell $procmux$218: $auto$opt_reduce.cc:135:opt_pmux$268
+  Optimizing cells in module \opcode_decoder.
+  Optimizing cells in module \instruction_field_extractor.
+Performed a total of 9 changes.
+
+8.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 46 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Computing hashes of 45 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 16 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Computing hashes of 15 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 2 cells.
+
+8.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+Removed 0 unused cells and 65 unused wires.
+<suppressed ~3 debug messages>
+
+8.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \main_control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \opcode_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_field_extractor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+8.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \main_control.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \immediate_generator.
+  Optimizing cells in module \opcode_decoder.
+  Optimizing cells in module \instruction_field_extractor.
+Performed a total of 0 changes.
+
+8.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 45 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 15 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.7. Executing FSM pass (extract and optimize FSM).
+
+8.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.8. Executing OPT pass (performing simple optimizations).
+
+8.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 45 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 15 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \main_control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \opcode_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_field_extractor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+8.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \main_control.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \immediate_generator.
+  Optimizing cells in module \opcode_decoder.
+  Optimizing cells in module \instruction_field_extractor.
+Performed a total of 0 changes.
+
+8.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 45 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 15 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 3 bits (of 4) from mux cell main_control.$ternary$rtl/main_control.v:99$15 ($mux).
+Removed top 1 bits (of 7) from port B of cell main_control.$eq$rtl/main_control.v:106$16 ($eq).
+Removed top 1 bits (of 3) from port B of cell main_control.$procmux$66_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell main_control.$procmux$67_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell main_control.$procmux$68_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell main_control.$procmux$106_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell main_control.$procmux$112 ($pmux).
+Removed top 2 bits (of 7) from port B of cell main_control.$procmux$122_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell main_control.$procmux$123_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell main_control.$procmux$127_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell main_control.$procmux$157_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell main_control.$procmux$169_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell main_control.$procmux$177 ($mux).
+Removed top 3 bits (of 4) from wire main_control.$ternary$rtl/main_control.v:99$15_Y.
+Removed top 1 bits (of 3) from wire main_control.$2\wb_sel[2:0].
+Removed top 1 bits (of 7) from port B of cell instruction_decoder.$eq$rtl/instruction_decoder.v:69$18 ($eq).
+Removed top 2 bits (of 7) from port B of cell instruction_decoder.$eq$rtl/instruction_decoder.v:70$19 ($eq).
+Removed top 1 bits (of 7) from port B of cell instruction_decoder.$eq$rtl/instruction_decoder.v:76$24 ($eq).
+Removed top 1 bits (of 7) from port B of cell instruction_decoder.$eq$rtl/instruction_decoder.v:77$26 ($eq).
+Removed top 2 bits (of 7) from port B of cell immediate_generator.$eq$rtl/immediate_generator.v:37$3 ($eq).
+Removed top 2 bits (of 3) from port B of cell immediate_generator.$eq$rtl/immediate_generator.v:38$4 ($eq).
+Removed top 1 bits (of 3) from port B of cell immediate_generator.$procmux$213_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell immediate_generator.$procmux$214_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell immediate_generator.$procmux$215_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell opcode_decoder.$procmux$238_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell opcode_decoder.$procmux$242_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell opcode_decoder.$procmux$243_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell opcode_decoder.$procmux$245_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell opcode_decoder.$procmux$247_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell opcode_decoder.$procmux$248_CMP0 ($eq).
+
+8.10. Executing PEEPOPT pass (run peephole optimizers).
+
+8.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+8.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module main_control:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module instruction_decoder:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module immediate_generator:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module opcode_decoder:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module instruction_field_extractor:
+  created 0 $alu and 0 $macc cells.
+
+8.13. Executing SHARE pass (SAT-based resource sharing).
+
+8.14. Executing OPT pass (performing simple optimizations).
+
+8.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 45 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 15 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \main_control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \opcode_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_field_extractor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~44 debug messages>
+
+8.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \main_control.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \immediate_generator.
+  Optimizing cells in module \opcode_decoder.
+  Optimizing cells in module \instruction_field_extractor.
+Performed a total of 0 changes.
+
+8.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 45 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 15 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8.15. Executing MEMORY pass.
+
+8.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.17. Executing OPT pass (performing simple optimizations).
+
+8.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+<suppressed ~8 debug messages>
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+<suppressed ~2 debug messages>
+Optimizing module instruction_field_extractor.
+
+8.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 38 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 14 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~2 debug messages>
+
+8.17.5. Finished fast OPT passes.
+
+8.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.19. Executing OPT pass (performing simple optimizations).
+
+8.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 38 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 14 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \main_control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \opcode_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_field_extractor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+8.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \main_control.
+    Consolidated identical input bits for $mux cell $ternary$rtl/main_control.v:106$17:
+      Old ports: A=4'0111, B=4'1000, Y=$ternary$rtl/main_control.v:106$17_Y
+      New ports: A=2'01, B=2'10, Y={ $ternary$rtl/main_control.v:106$17_Y [3] $ternary$rtl/main_control.v:106$17_Y [0] }
+      New connections: $ternary$rtl/main_control.v:106$17_Y [2:1] = { $ternary$rtl/main_control.v:106$17_Y [0] $ternary$rtl/main_control.v:106$17_Y [0] }
+  Optimizing cells in module \main_control.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \immediate_generator.
+    Consolidated identical input bits for $mux cell $procmux$206:
+      Old ports: A={ \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31:20] }, B={ 27'000000000000000000000000000 \instruction [24:20] }, Y=$2\imm_value[31:0]
+      New ports: A=\instruction [31:25], B=7'0000000, Y=$2\imm_value[31:0] [11:5]
+      New connections: { $2\imm_value[31:0] [31:12] $2\imm_value[31:0] [4:0] } = { $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] $2\imm_value[31:0] [11] \instruction [24:20] }
+  Optimizing cells in module \immediate_generator.
+  Optimizing cells in module \opcode_decoder.
+  Optimizing cells in module \instruction_field_extractor.
+Performed a total of 2 changes.
+
+8.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 38 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 14 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.19.6. Executing OPT_SHARE pass.
+
+8.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \main_control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \immediate_generator..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \opcode_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \instruction_field_extractor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+8.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \main_control.
+  Optimizing cells in module \instruction_decoder.
+  Optimizing cells in module \immediate_generator.
+  Optimizing cells in module \opcode_decoder.
+  Optimizing cells in module \instruction_field_extractor.
+Performed a total of 0 changes.
+
+8.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 38 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 17 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 12 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 14 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.19.14. Executing OPT_SHARE pass.
+
+8.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+
+8.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.19.18. Finished fast OPT passes. (There is nothing left to do.)
+
+8.20. Executing TECHMAP pass (map to technology primitives).
+
+8.20.1. Executing Verilog-2005 frontend: C:\msys64\ucrt64\bin\../share/yosys/techmap.v
+Parsing Verilog input from `C:\msys64\ucrt64\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+No more expansions possible.
+<suppressed ~154 debug messages>
+
+8.21. Executing OPT pass (performing simple optimizations).
+
+8.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+<suppressed ~201 debug messages>
+Optimizing module instruction_decoder.
+<suppressed ~42 debug messages>
+Optimizing module immediate_generator.
+<suppressed ~53 debug messages>
+Optimizing module opcode_decoder.
+<suppressed ~68 debug messages>
+Optimizing module instruction_field_extractor.
+
+8.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 246 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Computing hashes of 193 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Computing hashes of 174 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Computing hashes of 164 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+<suppressed ~246 debug messages>
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 87 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Computing hashes of 66 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Computing hashes of 57 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Computing hashes of 52 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+<suppressed ~105 debug messages>
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 344 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Computing hashes of 270 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Computing hashes of 250 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+<suppressed ~282 debug messages>
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 118 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Computing hashes of 82 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Computing hashes of 66 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Computing hashes of 56 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+<suppressed ~186 debug messages>
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 273 cells.
+
+8.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+Removed 0 unused cells and 409 unused wires.
+<suppressed ~4 debug messages>
+
+8.21.5. Finished fast OPT passes.
+
+8.22. Executing ABC pass (technology mapping using ABC).
+
+8.22.1. Extracting gate netlist of module `\main_control' to `<abc-temp-dir>/input.blif'..
+
+8.22.1.1. Executed ABC.
+Extracted 164 gates and 184 wires to a netlist network with 18 inputs and 15 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       22
+ABC RESULTS:            ANDNOT cells:       12
+ABC RESULTS:              NAND cells:       21
+ABC RESULTS:               NOR cells:       14
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:      151
+ABC RESULTS:           input signals:       18
+ABC RESULTS:          output signals:       15
+Removing temp directory.
+
+8.22.2. Extracting gate netlist of module `\instruction_decoder' to `<abc-temp-dir>/input.blif'..
+
+8.22.2.1. Executed ABC.
+Extracted 48 gates and 67 wires to a netlist network with 18 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       16
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:       39
+ABC RESULTS:           input signals:       18
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+8.22.3. Extracting gate netlist of module `\immediate_generator' to `<abc-temp-dir>/input.blif'..
+
+8.22.3.1. Executed ABC.
+Extracted 250 gates and 286 wires to a netlist network with 35 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:            ANDNOT cells:        7
+ABC RESULTS:              NAND cells:       60
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:      219
+ABC RESULTS:           input signals:       35
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+8.22.4. Extracting gate netlist of module `\opcode_decoder' to `<abc-temp-dir>/input.blif'..
+
+8.22.4.1. Executed ABC.
+Extracted 56 gates and 64 wires to a netlist network with 7 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:       53
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+8.22.5. Extracting gate netlist of module `\instruction_field_extractor' to `<abc-temp-dir>/input.blif'..
+
+8.22.5.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+8.23. Executing OPT pass (performing simple optimizations).
+
+8.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module main_control.
+Optimizing module instruction_decoder.
+Optimizing module immediate_generator.
+Optimizing module opcode_decoder.
+Optimizing module instruction_field_extractor.
+
+8.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\main_control'.
+Computing hashes of 93 cells of `\main_control'.
+Finding duplicate cells in `\main_control'.
+Finding identical cells in module `\instruction_decoder'.
+Computing hashes of 28 cells of `\instruction_decoder'.
+Finding duplicate cells in `\instruction_decoder'.
+Finding identical cells in module `\immediate_generator'.
+Computing hashes of 91 cells of `\immediate_generator'.
+Finding duplicate cells in `\immediate_generator'.
+Finding identical cells in module `\opcode_decoder'.
+Computing hashes of 24 cells of `\opcode_decoder'.
+Finding duplicate cells in `\opcode_decoder'.
+Finding identical cells in module `\instruction_field_extractor'.
+Computing hashes of 0 cells of `\instruction_field_extractor'.
+Finding duplicate cells in `\instruction_field_extractor'.
+Removed a total of 0 cells.
+
+8.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \main_control..
+Finding unused cells or wires in module \instruction_decoder..
+Finding unused cells or wires in module \immediate_generator..
+Finding unused cells or wires in module \opcode_decoder..
+Finding unused cells or wires in module \instruction_field_extractor..
+Removed 0 unused cells and 523 unused wires.
+<suppressed ~4 debug messages>
+
+8.23.5. Finished fast OPT passes.
+
+8.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `instruction_decoder'. Setting top module to instruction_decoder.
+
+8.24.1. Analyzing design hierarchy..
+Top module:  \instruction_decoder
+Used module:     \immediate_generator
+Used module:     \main_control
+Used module:     \opcode_decoder
+Used module:     \instruction_field_extractor
+
+8.24.2. Analyzing design hierarchy..
+Top module:  \instruction_decoder
+Used module:     \immediate_generator
+Used module:     \main_control
+Used module:     \opcode_decoder
+Used module:     \instruction_field_extractor
+Removed 0 unused modules.
+
+8.25. Printing statistics.
+
+=== main_control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       92 wires
+      114 wire bits
+       14 public wires
+       36 public wire bits
+       14 ports
+       36 port bits
+       93 cells
+       12   $_ANDNOT_
+       22   $_AND_
+       21   $_NAND_
+       14   $_NOR_
+        3   $_NOT_
+        7   $_ORNOT_
+       13   $_OR_
+        1   $_XOR_
+
+=== instruction_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+      145 wire bits
+       23 public wires
+      131 public wire bits
+       16 ports
+       97 port bits
+       24 cells
+       16   $_AND_
+        1   $_MUX_
+        4   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1   $_OR_
+        4 submodules
+        1   immediate_generator
+        1   instruction_field_extractor
+        1   main_control
+        1   opcode_decoder
+
+=== immediate_generator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       62 wires
+      126 wire bits
+        3 public wires
+       67 public wire bits
+        3 ports
+       67 port bits
+       91 cells
+        7   $_ANDNOT_
+       13   $_AND_
+       60   $_NAND_
+        4   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        2   $_OR_
+
+=== opcode_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+       31 wire bits
+        4 public wires
+       11 public wire bits
+        4 ports
+       11 port bits
+       24 cells
+        2   $_ANDNOT_
+       10   $_AND_
+        7   $_NAND_
+        2   $_NOR_
+        2   $_NOT_
+        1   $_OR_
+
+=== instruction_field_extractor ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      232 instruction_decoder
+       91 immediate_generator
+       93 main_control
+       24 opcode_decoder
+
+        +----------Count including submodules.
+        | 
+      222 wires
+      480 wire bits
+       51 public wires
+      309 public wire bits
+       44 ports
+      275 port bits
+        - memories
+        - memory bits
+        - processes
+      232 cells
+       21   $_ANDNOT_
+       61   $_AND_
+        1   $_MUX_
+       92   $_NAND_
+       21   $_NOR_
+        7   $_NOT_
+       11   $_ORNOT_
+       17   $_OR_
+        1   $_XOR_
+        4 submodules
+        1   immediate_generator
+        1   instruction_field_extractor
+        1   main_control
+        1   opcode_decoder
+
+8.26. Executing CHECK pass (checking for obvious problems).
+Checking module main_control...
+Checking module instruction_decoder...
+Checking module immediate_generator...
+Checking module opcode_decoder...
+Checking module instruction_field_extractor...
+Found and reported 0 problems.
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module main_control...
+Checking module instruction_decoder...
+Checking module immediate_generator...
+Checking module opcode_decoder...
+Checking module instruction_field_extractor...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== main_control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       92 wires
+      114 wire bits
+       14 public wires
+       36 public wire bits
+       14 ports
+       36 port bits
+       93 cells
+       12   $_ANDNOT_
+       22   $_AND_
+       21   $_NAND_
+       14   $_NOR_
+        3   $_NOT_
+        7   $_ORNOT_
+       13   $_OR_
+        1   $_XOR_
+
+=== instruction_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+      145 wire bits
+       23 public wires
+      131 public wire bits
+       16 ports
+       97 port bits
+       24 cells
+       16   $_AND_
+        1   $_MUX_
+        4   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1   $_OR_
+        4 submodules
+        1   immediate_generator
+        1   instruction_field_extractor
+        1   main_control
+        1   opcode_decoder
+
+=== immediate_generator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       62 wires
+      126 wire bits
+        3 public wires
+       67 public wire bits
+        3 ports
+       67 port bits
+       91 cells
+        7   $_ANDNOT_
+       13   $_AND_
+       60   $_NAND_
+        4   $_NOR_
+        1   $_NOT_
+        4   $_ORNOT_
+        2   $_OR_
+
+=== opcode_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+       31 wire bits
+        4 public wires
+       11 public wire bits
+        4 ports
+       11 port bits
+       24 cells
+        2   $_ANDNOT_
+       10   $_AND_
+        7   $_NAND_
+        2   $_NOR_
+        2   $_NOT_
+        1   $_OR_
+
+=== instruction_field_extractor ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      232 instruction_decoder
+       91 immediate_generator
+       93 main_control
+       24 opcode_decoder
+
+        +----------Count including submodules.
+        | 
+      222 wires
+      480 wire bits
+       51 public wires
+      309 public wire bits
+       44 ports
+      275 port bits
+        - memories
+        - memory bits
+        - processes
+      232 cells
+       21   $_ANDNOT_
+       61   $_AND_
+        1   $_MUX_
+       92   $_NAND_
+       21   $_NOR_
+        7   $_NOT_
+       11   $_ORNOT_
+       17   $_OR_
+        1   $_XOR_
+        4 submodules
+        1   immediate_generator
+        1   instruction_field_extractor
+        1   main_control
+        1   opcode_decoder
+
+11. Executing Verilog backend.
+
+11.1. Executing BMUXMAP pass.
+
+11.2. Executing DEMUXMAP pass.
+Dumping module `\immediate_generator'.
+Dumping module `\instruction_decoder'.
+Dumping module `\instruction_field_extractor'.
+Dumping module `\main_control'.
+Dumping module `\opcode_decoder'.
+
+12. Executing BLIF backend.
+
+13. Executing JSON backend.
+
+End of script. Logfile hash: c660c83cd9
+Yosys 0.66 (git sha1 7f8fdfd8d7bc08c749a2a969388d3425d4f369d5, x86_64-w64-mingw32-g++ 16.1.0 -march=nocona -msahf -mtune=generic -O2 -fstack-protector-strong -O3)
+Time spent: 1% 15x opt_expr (0 sec), 1% 15x opt_clean (0 sec), ...

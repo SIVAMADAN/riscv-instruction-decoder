@@ -1,0 +1,26 @@
+# RISC-V RV32I Instruction Decoder - Yosys Synthesis
+
+# 1. Read RTL source files
+read_verilog rtl/instruction_field_extractor.v
+read_verilog rtl/opcode_decoder.v
+read_verilog rtl/immediate_generator.v
+read_verilog rtl/alu_control.v
+read_verilog rtl/main_control.v
+read_verilog rtl/instruction_decoder.v
+
+# 2. Check hierarchy
+hierarchy -check -top instruction_decoder
+
+# 3. Perform synthesis
+synth -top instruction_decoder
+
+# 4. Check synthesized design
+check
+
+# 5. Generate synthesis statistics
+stat -top instruction_decoder
+
+# 6. Export synthesized netlists
+write_verilog -noattr synthesis/reports/instruction_decoder_synth.v
+write_blif synthesis/reports/instruction_decoder.blif
+write_json synthesis/reports/instruction_decoder.json
