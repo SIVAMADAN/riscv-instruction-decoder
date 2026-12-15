@@ -42,7 +42,6 @@ The top-level module is `instruction_decoder`, which integrates four submodules:
 ## Project Directory Structure
 
 ```text
-## Project Directory Struc
 riscv-instruction-decoder/
 │
 ├── docs/
