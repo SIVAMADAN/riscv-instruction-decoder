@@ -42,6 +42,7 @@ The top-level module is `instruction_decoder`, which integrates four submodules:
 ## Project Directory Structure
 
 ```text
+## Project Directory Struc
 riscv-instruction-decoder/
 │
 ├── docs/
@@ -49,11 +50,7 @@ riscv-instruction-decoder/
 ├── synthesis/
 │   └── reports/
 ├── testbench/
-│
-├── README.md
-├── LICENSE
-└── .gitignore
-```
+└── README.md
 
 ## Tools and Technologies
 
