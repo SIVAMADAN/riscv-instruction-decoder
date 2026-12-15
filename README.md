@@ -51,7 +51,7 @@ riscv-instruction-decoder/
 │   └── reports/
 ├── testbench/
 └── README.md
-
+```
 ## Tools and Technologies
 
 - Verilog HDL
